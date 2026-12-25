@@ -55,10 +55,254 @@ st.set_page_config(
     layout="wide"
 )
 
+st.markdown(
+    """
+    <style>
+    :root {
+        --ink: #12243a;
+        --muted: #64758b;
+        --navy: #0c1d32;
+        --blue: #2874f0;
+        --teal: #18a999;
+        --gold: #f0b35a;
+        --line: #e2eaf2;
+        --paper: #ffffff;
+    }
+
+    .stApp {
+        background:
+            radial-gradient(ellipse at 82% 0%, rgba(40, 116, 240, 0.08), transparent 34%),
+            linear-gradient(180deg, #f5f8fc 0%, #f0f4f9 100%);
+        color: var(--ink);
+    }
+
+    [data-testid="stAppViewContainer"] .main .block-container {
+        max-width: 1440px;
+        padding: 2rem 3rem 3rem;
+    }
+
+    [data-testid="stHeader"] {
+        background: rgba(245, 248, 252, 0.82);
+    }
+
+    section[data-testid="stSidebar"] {
+        background: linear-gradient(180deg, #0b1c31 0%, #102b46 100%);
+        border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    section[data-testid="stSidebar"] * {
+        color: #e8f0fa;
+    }
+
+    section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {
+        color: #aebed0;
+    }
+
+    section[data-testid="stSidebar"] div[role="radiogroup"] label {
+        margin: 0.18rem 0;
+        padding: 0.55rem 0.7rem;
+        border-radius: 10px;
+        transition: background 0.15s ease;
+    }
+
+    section[data-testid="stSidebar"] div[role="radiogroup"] label:hover {
+        background: rgba(255, 255, 255, 0.08);
+    }
+
+    .brand-mark {
+        margin: 0.25rem 0 1.25rem;
+        padding: 1rem;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 16px;
+        background: linear-gradient(135deg, rgba(40, 116, 240, 0.2), rgba(24, 169, 153, 0.12));
+    }
+
+    .brand-mark strong {
+        display: block;
+        color: #fff;
+        font-size: 1.12rem;
+        letter-spacing: 0.01em;
+    }
+
+    .brand-mark span {
+        color: #afc2d8;
+        font-size: 0.78rem;
+    }
+
+    .page-hero {
+        position: relative;
+        overflow: hidden;
+        margin: 0.25rem 0 1.7rem;
+        padding: 2rem 2.2rem;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 22px;
+        background: linear-gradient(115deg, #0b1c31 0%, #123a5a 65%, #17615f 115%);
+        box-shadow: 0 18px 44px rgba(13, 35, 59, 0.15);
+        color: white;
+    }
+
+    .page-hero::after {
+        content: "";
+        position: absolute;
+        top: -105px;
+        right: -45px;
+        width: 250px;
+        height: 250px;
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        border-radius: 50%;
+        box-shadow: 0 0 0 28px rgba(255, 255, 255, 0.035), 0 0 0 58px rgba(255, 255, 255, 0.025);
+    }
+
+    .page-hero .eyebrow {
+        margin-bottom: 0.45rem;
+        color: #8de0d1;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+    }
+
+    .page-hero h1 {
+        position: relative;
+        z-index: 1;
+        margin: 0;
+        color: #fff;
+        font-size: clamp(1.8rem, 3vw, 2.5rem);
+        font-weight: 800;
+        letter-spacing: -0.035em;
+    }
+
+    .page-hero p {
+        position: relative;
+        z-index: 1;
+        max-width: 760px;
+        margin: 0.55rem 0 0;
+        color: #cad9e8;
+        font-size: 1rem;
+    }
+
+    h2, h3 {
+        color: var(--ink) !important;
+        letter-spacing: -0.025em;
+    }
+
+    h2 {
+        margin-top: 1rem;
+        font-weight: 800;
+    }
+
+    [data-testid="stMetric"] {
+        min-height: 120px;
+        padding: 1.15rem 1.25rem;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--paper);
+        box-shadow: 0 8px 24px rgba(22, 43, 69, 0.055);
+    }
+
+    [data-testid="stMetricLabel"] {
+        color: var(--muted);
+        font-weight: 700;
+    }
+
+    [data-testid="stMetricValue"] {
+        color: var(--ink);
+        font-weight: 800;
+        letter-spacing: -0.035em;
+    }
+
+    .stButton > button, .stDownloadButton > button,
+    [data-testid="stFormSubmitButton"] > button {
+        min-height: 44px;
+        border: 0;
+        border-radius: 11px;
+        background: linear-gradient(110deg, #2369df, #18a999);
+        color: #fff;
+        font-weight: 750;
+        box-shadow: 0 8px 18px rgba(35, 105, 223, 0.18);
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .stButton > button:hover, .stDownloadButton > button:hover,
+    [data-testid="stFormSubmitButton"] > button:hover {
+        border: 0;
+        color: #fff;
+        transform: translateY(-1px);
+        box-shadow: 0 11px 22px rgba(35, 105, 223, 0.26);
+    }
+
+    [data-testid="stDataFrame"], [data-testid="stPlotlyChart"] {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        background: #fff;
+        box-shadow: 0 7px 22px rgba(22, 43, 69, 0.045);
+    }
+
+    [data-testid="stPlotlyChart"] {
+        padding: 0.4rem;
+    }
+
+    [data-testid="stAlert"], [data-testid="stExpander"] {
+        border-radius: 13px;
+    }
+
+    [data-testid="stTextInput"] input, [data-testid="stNumberInput"] input,
+    [data-testid="stSelectbox"] [role="combobox"] {
+        border-radius: 10px;
+    }
+
+    hr {
+        border-color: var(--line);
+    }
+
+    @media (max-width: 800px) {
+        [data-testid="stAppViewContainer"] .main .block-container {
+            padding: 1.2rem 1rem 2rem;
+        }
+
+        .page-hero {
+            padding: 1.5rem;
+            border-radius: 17px;
+        }
+    }
+    </style>
+    """,
+    unsafe_allow_html=True
+)
+
 
 # ============================================================
 # HELPER FUNCTIONS
 # ============================================================
+
+def render_page_header(title, description, section="FRAUDSHIELD AI"):
+    st.markdown(
+        f"""
+        <div class="page-hero">
+            <div class="eyebrow">{section}</div>
+            <h1>{title}</h1>
+            <p>{description}</p>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
+
+def show_chart(fig):
+    fig.update_layout(
+        template="plotly_white",
+        colorway=["#2874f0", "#18a999", "#f0b35a", "#7c5ce7", "#e26d5a"],
+        paper_bgcolor="#ffffff",
+        plot_bgcolor="#fbfdff",
+        font=dict(family="Arial, sans-serif", color="#26384d"),
+        margin=dict(l=35, r=25, t=65, b=40),
+        title=dict(font=dict(size=17, color="#12243a"))
+    )
+    fig.update_xaxes(gridcolor="#e8eef5", zerolinecolor="#d9e3ed")
+    fig.update_yaxes(gridcolor="#e8eef5", zerolinecolor="#d9e3ed")
+    st.plotly_chart(fig, use_container_width=True)
+
 
 @st.cache_data
 def load_data():
@@ -101,7 +345,7 @@ def show_confusion_matrix(y_true, y_pred, title):
         title=title
     )
 
-    st.plotly_chart(fig, use_container_width=True)
+    show_chart(fig)
 
 
 def create_excel_report(prediction_df, summary_df):
@@ -379,10 +623,14 @@ feature_columns = [
 # SIDEBAR NAVIGATION
 # ============================================================
 
-st.sidebar.title("🛡️ FraudShield AI")
-
-st.sidebar.caption(
-    "Intelligent Transaction Fraud Detection"
+st.sidebar.markdown(
+    """
+    <div class="brand-mark">
+        <strong>🛡️ FraudShield AI</strong>
+        <span>Intelligent transaction monitoring</span>
+    </div>
+    """,
+    unsafe_allow_html=True
 )
 
 page = st.sidebar.radio(
@@ -413,11 +661,11 @@ else:
 
 if page == "Dashboard":
 
-    st.title("🛡️ FraudShield AI Dashboard")
-
-    st.write(
+    render_page_header(
+        "FraudShield AI Dashboard",
         "An intelligent machine learning application that "
-        "identifies potentially fraudulent credit card transactions."
+        "identifies potentially fraudulent credit card transactions.",
+        "OVERVIEW"
     )
 
     total = len(df)
@@ -455,7 +703,7 @@ if page == "Dashboard":
         title="Legitimate vs Fraud Transactions"
     )
 
-    st.plotly_chart(fig, use_container_width=True)
+    show_chart(fig)
 
     st.subheader("Dataset Preview")
 
@@ -486,7 +734,11 @@ if page == "Dashboard":
 
 elif page == "Data Exploration":
 
-    st.title("📊 Data Exploration")
+    render_page_header(
+        "Data Exploration",
+        "Explore data quality, transaction patterns, and the strongest signals in the dataset.",
+        "DISCOVER THE DATA"
+    )
 
     st.header("1. Data Quality Checks")
 
@@ -546,7 +798,7 @@ elif page == "Data Exploration":
         title="Transaction Class Distribution"
     )
 
-    st.plotly_chart(fig, use_container_width=True)
+    show_chart(fig)
 
     st.divider()
 
@@ -559,10 +811,7 @@ elif page == "Data Exploration":
         title="Transaction Amount Distribution"
     )
 
-    st.plotly_chart(
-        amount_fig,
-        use_container_width=True
-    )
+    show_chart(amount_fig)
 
     amount_box = px.box(
         df,
@@ -571,10 +820,7 @@ elif page == "Data Exploration":
         title="Transaction Amount by Class"
     )
 
-    st.plotly_chart(
-        amount_box,
-        use_container_width=True
-    )
+    show_chart(amount_box)
 
     st.divider()
 
@@ -587,10 +833,7 @@ elif page == "Data Exploration":
         title="Transaction Time Distribution"
     )
 
-    st.plotly_chart(
-        time_fig,
-        use_container_width=True
-    )
+    show_chart(time_fig)
 
     st.caption(
         "Time represents seconds elapsed since the first "
@@ -610,10 +853,7 @@ elif page == "Data Exploration":
         color_continuous_scale="RdBu_r"
     )
 
-    st.plotly_chart(
-        correlation_fig,
-        use_container_width=True
-    )
+    show_chart(correlation_fig)
 
     st.subheader("Top 10 Features Correlated with Class")
 
@@ -639,10 +879,7 @@ elif page == "Data Exploration":
         title="Top 10 Correlated Features"
     )
 
-    st.plotly_chart(
-        top_fig,
-        use_container_width=True
-    )
+    show_chart(top_fig)
 
 
 # ============================================================
@@ -651,11 +888,11 @@ elif page == "Data Exploration":
 
 elif page == "Model Evaluation":
 
-    st.title("🤖 Model Training and Evaluation")
-
-    st.write(
+    render_page_header(
+        "Model Training & Evaluation",
         "Train and compare three machine learning algorithms, "
-        "tune the fraud threshold and save your final model."
+        "tune the fraud threshold and save your final model.",
+        "BUILD & VALIDATE"
     )
 
     st.info(
@@ -779,10 +1016,7 @@ elif page == "Model Evaluation":
         title="Machine Learning Model Comparison"
     )
 
-    st.plotly_chart(
-        comparison_fig,
-        use_container_width=True
-    )
+    show_chart(comparison_fig)
 
     best_model_name = results_df.sort_values(
         "PR-AUC",
@@ -911,10 +1145,7 @@ elif page == "Model Evaluation":
         yaxis_title="True Positive Rate"
     )
 
-    st.plotly_chart(
-        roc_fig,
-        use_container_width=True
-    )
+    show_chart(roc_fig)
 
     precision_values, recall_values, _ = precision_recall_curve(
         y_validation,
@@ -938,10 +1169,7 @@ elif page == "Model Evaluation":
         yaxis_title="Precision"
     )
 
-    st.plotly_chart(
-        pr_fig,
-        use_container_width=True
-    )
+    show_chart(pr_fig)
 
     st.divider()
 
@@ -1073,7 +1301,11 @@ elif page == "Model Evaluation":
 
 elif page == "Transaction Prediction":
 
-    st.title("🔍 Transaction Prediction")
+    render_page_header(
+        "Transaction Prediction",
+        "Score a single transaction or analyze a batch with your saved fraud detection model.",
+        "LIVE ANALYSIS"
+    )
 
     model_bundle = load_saved_model()
 
@@ -1370,10 +1602,7 @@ elif page == "Transaction Prediction":
                 hole=0.4
             )
 
-            st.plotly_chart(
-                batch_fig,
-                use_container_width=True
-            )
+            show_chart(batch_fig)
 
             csv_data = report_df.to_csv(
                 index=False
@@ -1422,7 +1651,11 @@ elif page == "Transaction Prediction":
 
 elif page == "Reports & Explainability":
 
-    st.title("📑 Reports & Explainability")
+    render_page_header(
+        "Reports & Explainability",
+        "Review the selected model, understand its strongest features, and export useful reports.",
+        "MODEL INSIGHTS"
+    )
 
     model_bundle = load_saved_model()
 
@@ -1517,10 +1750,7 @@ elif page == "Reports & Explainability":
             title="Top 15 Important Features"
         )
 
-        st.plotly_chart(
-            importance_fig,
-            use_container_width=True
-        )
+        show_chart(importance_fig)
 
         st.dataframe(
             importance_df,
